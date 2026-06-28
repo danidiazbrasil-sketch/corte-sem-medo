@@ -8,25 +8,25 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    name: Deploy via FTP para Hostinger
+    name: Deploy via SFTP para Hostinger
 
     steps:
       - name: ⬇️ Checkout do repositório
         uses: actions/checkout@v4
 
-      - name: 📤 Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      - name: 📤 Deploy via SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          port: 21
-          server-dir: /public_html/corte-sem-medo/
-          local-dir: ./
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/.claude/**
-            **/node_modules/**
-            **/.DS_Store
+          port: 22
+          remote_path: /public_html/corte-sem-medo/
+          local_path: ./
+          args: >
+            -o StrictHostKeyChecking=no
+            --exclude=.git
+            --exclude=.github
+            --exclude=.claude
+            --exclude=.gitignore
+            --exclude=.DS_Store
